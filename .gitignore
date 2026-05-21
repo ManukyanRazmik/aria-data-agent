@@ -1,0 +1,27 @@
+# Python environment and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# System and IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Custom instruction file
+ai_instructions.md
+
+# Custom ignore folder
+ignore_this/
+
