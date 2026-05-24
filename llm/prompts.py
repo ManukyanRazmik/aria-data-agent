@@ -1,5 +1,4 @@
 import logging
-from typing import Optional
 
 import jinja2
 
@@ -17,11 +16,13 @@ MISTRAL_CHAT_TEMPLATE = (
     "{{ user_prompt }} [/INST]\n"
 )
 
+
 class PromptFactory:
     """
     Jinja2-based prompt compiler that handles formatting variations
     across different model families (e.g. Llama 3.1 and Mistral).
     """
+
     def __init__(self) -> None:
         self.templates = {
             "llama3": jinja2.Template(LLAMA3_CHAT_TEMPLATE),
@@ -29,10 +30,7 @@ class PromptFactory:
         }
 
     def compile_chat_prompt(
-        self,
-        system_prompt: str,
-        user_prompt: str,
-        model_family: str = "llama3"
+        self, system_prompt: str, user_prompt: str, model_family: str = "llama3"
     ) -> str:
         """
         Compiles system and user prompts into a single structured prompt string
@@ -40,10 +38,9 @@ class PromptFactory:
         """
         template = self.templates.get(model_family.lower())
         if not template:
-            logger.warning(f"Unknown model family '{model_family}'. Using default fallback formatting.")
+            logger.warning(
+                f"Unknown model family '{model_family}'. Using default fallback formatting."
+            )
             return f"System: {system_prompt}\nUser: {user_prompt}\nAssistant:"
 
-        return template.render(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt
-        )
+        return template.render(system_prompt=system_prompt, user_prompt=user_prompt)

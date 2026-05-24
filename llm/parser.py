@@ -1,6 +1,6 @@
 import json
 import logging
-from typing import Optional, Any
+from typing import Optional
 
 import httpx
 from pydantic import BaseModel, ValidationError
@@ -10,11 +10,13 @@ from llm.prompts import PromptFactory
 
 logger = logging.getLogger("aria.llm.parser")
 
+
 class StructuredOutputParser:
     """
     Handles Pydantic-based JSON extraction and validation.
     Implements an in-context self-correction loop when parsing fails.
     """
+
     def __init__(self, client: AsyncOllamaClient) -> None:
         self.client = client
 
@@ -23,7 +25,7 @@ class StructuredOutputParser:
         prompt: str,
         response_model: type[BaseModel],
         model: Optional[str] = None,
-        max_attempts: int = 3
+        max_attempts: int = 3,
     ) -> BaseModel:
         """
         Generates instructions containing a JSON schema, requests completion,
@@ -35,35 +37,35 @@ class StructuredOutputParser:
             f"conforming to the following JSON schema:\n{schema_json}\n"
             f"Do not include any explanation, markdown blocks, or extra text."
         )
-        
+
         factory = PromptFactory()
         compiled_prompt = factory.compile_chat_prompt(
-            system_prompt=system_instruction,
-            user_prompt=prompt,
-            model_family="llama3"
+            system_prompt=system_instruction, user_prompt=prompt, model_family="llama3"
         )
-        
+
         current_prompt = compiled_prompt
-        
+
         for attempt in range(1, max_attempts + 1):
-            logger.info(f"Attempt {attempt}/{max_attempts} to generate structured output.")
+            logger.info(
+                f"Attempt {attempt}/{max_attempts} to generate structured output."
+            )
             raw_response = ""
             try:
                 raw_response = await self.client.complete(
-                    prompt=current_prompt,
-                    model=model,
-                    format="json"
+                    prompt=current_prompt, model=model, format="json"
                 )
                 parsed_object = response_model.model_validate_json(raw_response)
-                logger.info(f"Successfully validated structured response on attempt {attempt}.")
+                logger.info(
+                    f"Successfully validated structured response on attempt {attempt}."
+                )
                 return parsed_object
-                
+
             except (ValidationError, json.JSONDecodeError, httpx.HTTPError) as exc:
                 logger.warning(f"Attempt {attempt} failed validation. Error: {exc}")
                 if attempt == max_attempts:
                     logger.error("Max self-correction attempts reached.")
                     raise exc
-                
+
                 error_msg = str(exc)
                 correction_feedback = (
                     f"{raw_response}<|eot_id|>"

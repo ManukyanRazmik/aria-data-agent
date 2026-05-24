@@ -25,3 +25,5 @@ ai_instructions.md
 # Custom ignore folder
 ignore_this/
 
+# Local database / raw data files
+data/
