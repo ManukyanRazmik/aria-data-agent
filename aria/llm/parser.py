@@ -5,8 +5,8 @@ from typing import Optional
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from llm.client import AsyncOllamaClient
-from llm.prompts import PromptFactory
+from aria.llm.client import AsyncOllamaClient
+from aria.llm.prompts import PromptFactory
 
 logger = logging.getLogger("aria.llm.parser")
 

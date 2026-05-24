@@ -25,13 +25,13 @@ except Exception:
     pass
 
 # Import RAG components
-from rag.ingestion import (
+from aria.rag.ingestion import (
     FixedSizeSlidingWindow,
     SemanticSentenceBoundary,
     ParentChildIndexer,
 )
-from rag.vectorstore import LocalVectorStore
-from rag.retriever import HybridRetriever
+from aria.rag.vectorstore import LocalVectorStore
+from aria.rag.retriever import HybridRetriever
 
 
 class TestRAGPipeline(unittest.IsolatedAsyncioTestCase):

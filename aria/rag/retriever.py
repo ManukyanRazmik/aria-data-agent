@@ -5,7 +5,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
 import torch
 
-from rag.vectorstore import LocalVectorStore
+from aria.rag.vectorstore import LocalVectorStore
 
 
 class HybridRetriever:

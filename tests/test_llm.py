@@ -3,10 +3,10 @@ import logging
 from pydantic import BaseModel, Field
 
 # Import library components
-from config import settings
-from llm.client import AsyncOllamaClient
-from llm.prompts import PromptFactory
-from llm.parser import StructuredOutputParser
+from aria.config import settings
+from aria.llm.client import AsyncOllamaClient
+from aria.llm.prompts import PromptFactory
+from aria.llm.parser import StructuredOutputParser
 
 # Suppress external library verbose logging
 logging.getLogger("httpx").setLevel(logging.WARNING)

@@ -4,7 +4,7 @@ import time
 from typing import AsyncIterator, Dict, Any, Optional
 
 import httpx
-from config import settings
+from aria.config import settings
 
 logger = logging.getLogger("aria.llm.client")
 
