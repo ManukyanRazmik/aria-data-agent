@@ -14,7 +14,7 @@ class Settings(BaseSettings):
 
     # Ollama Service Connection Settings
     ollama_base_url: str = Field(
-        default="http://localhost:11434",
+        default="http://127.0.0.1:11434",
         description="The root URL of the local Ollama API service.",
     )
 
@@ -30,7 +30,7 @@ class Settings(BaseSettings):
 
     # Request Defaults
     default_timeout: float = Field(
-        default=30.0, description="Max timeout in seconds for API queries."
+        default=120.0, description="Max timeout in seconds for API queries."
     )
 
     default_num_ctx: int = Field(
